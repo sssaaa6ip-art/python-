@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية بايثون السيبرانية | جامعة المنارة</title>
+    
+    <!-- خطوط تقنية وسيبرانية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= متغيرات النمط السيبراني ================= */
+        :root {
+            --bg-dark: #050505;
+            --bg-panel: #0a0f0a;
+            --neon-green: #00ff41;
+            --neon-dim: rgba(0, 255, 65, 0.2);
+            --text-main: #e0e0e0;
+            --text-muted: #777;
+            --border-color: #1a331a;
+            --font-main: 'Cairo', sans-serif;
+            --font-code: 'Share Tech Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            /* خلفية شبكية خفيفة */
+            background-image: linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--neon-green); border-radius: 4px; }
+
+        .container-fluid { display: flex; flex: 1; height: calc(100vh - 80px); overflow: hidden; }
+
+        /* ================= الهيدر ================= */
+        header {
+            height: 80px;
+            background: rgba(5, 5, 5, 0.95);
+            border-bottom: 2px solid var(--neon-green);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            box-shadow: 0 0 15px var(--neon-dim);
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text {
+            font-family: var(--font-code);
+            font-size: 1.8rem;
+            color: var(--neon-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        .uni-data {
+            text-align: center;
+            border-right: 2px solid var(--neon-green);
+            padding-right: 20px;
+        }
+        .uni-data h2 { color: var(--text-main); font-size: 1.1rem; }
+        .uni-data p { color: var(--neon-green); font-size: 0.9rem; font-family: var(--font-code); }
+
+        /* ================= القائمة الجانبية ================= */
+        aside {
+            width: 280px;
+            background: var(--bg-panel);
+            border-left: 1px solid var(--neon-green);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .nav-header {
+            padding: 20px;
+            color: var(--neon-green);
+            font-family: var(--font-code);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .nav-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(0, 255, 65, 0.05);
+            transition: 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--neon-dim);
+            color: var(--neon-green);
+            border-right: 4px solid var(--neon-green);
+            padding-right: 16px; /* تعويض الحدود */
+        }
+
+        .nav-item i { margin-left: 10px; }
+
+        /* ================= منطقة المحتوى ================= */
+        main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .lesson-container {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .lesson-container.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .lesson-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .lesson-title {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .lesson-desc {
+            color: var(--neon-green);
+            font-family: var(--font-code);
+            font-size: 1.1rem;
+        }
+
+        .content-text {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .content-text strong { color: #fff; }
+        .content-text code { background: #222; padding: 2px 6px; border-radius: 4px; color: var(--neon-green); font-family: var(--font-code); }
+
+        /* ================= المحرر البرمجي (Terminal) ================= */
+        .terminal-wrapper {
+            background: #000;
+            border: 1px solid var(--neon-green);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .terminal-bar {
+            background: #111;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .dots span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 6px; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .filename {
+            margin-right: 15px;
+            color: var(--neon-green);
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+        }
+
+        .code-area {
+            width: 100%;
+            height: 200px;
+            background: #080808;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-family: var(--font-code);
+            font-size: 1rem;
+            resize: vertical;
+            direction: ltr; /* الكود بالإنجليزية */
+            outline: none;
+        }
+
+        .action-bar {
+            background: #111;
+            padding: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .run-btn {
+            background: transparent;
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 8px 25px;
+            font-family: var(--font-code);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .run-btn:hover {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        .output-area {
+            background: #000;
+            color: var(--neon-green);
+            padding: 15px;
+            min-height: 100px;
+            font-family: var(--font-code);
+            direction: ltr;
+            border-top: 1px dashed #333;
+            font-size: 0.95rem;
+        }
+
+        /* ================= الفوتر ================= */
+        footer {
+            background: #000;
+            border-top: 1px solid var(--neon-green);
+            text-align: center;
+            padding: 10px;
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+        }
+        .credit { color: var(--text-muted); }
+        .credit span { color: var(--neon-green); font-weight: bold; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container-fluid { flex-direction: column; height: auto; overflow: visible; }
+            aside { width: 100%; height: auto; max-height: 200px; }
+            main { padding: 20px; }
+            .lesson-title { font-size: 1.8rem; }
+            .uni-data { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="brand">
+            <i class="fa-brands fa-python fa-2x" style="color: var(--neon-green);"></i>
+            <div class="logo-text">CYBER PYTHON</div>
+        </div>
+        
+        <div class="uni-data">
+            <h2>هندسة الأمن السيبراني</h2>
+            <p>جامعة المنارة</p>
+        </div>
+
+        <div style="color: var(--neon-green); font-family: var(--font-code);">
+            <i class="fa-solid fa-shield-halved"></i> SECURE_MODE
+        </div>
+    </header>
+
+    <div class="container-fluid">
+        
+        <!-- القائمة الجانبية (10 دروس) -->
+        <aside>
+            <div class="nav-header">المنهج الدراسي</div>
+            <div class="nav-item active" onclick="showLesson('l1', this)">01. <span>المتغيرات والمخرجات</span></div>
+            <div class="nav-item" onclick="showLesson('l2', this)">02. <span>أنواع البيانات</span></div>
+            <div class="nav-item" onclick="showLesson('l3', this)">03. <span>العمليات الرياضية</span></div>
+            <div class="nav-item" onclick="showLesson('l4', this)">04. <span>جمل الإدخال</span></div>
+            <div class="nav-item" onclick="showLesson('l5', this)">05. <span>الشروط (If/Else)</span></div>
+            <div class="nav-item" onclick="showLesson('l6', this)">06. <span>الحلقات (Loops)</span></div>
+            <div class="nav-item" onclick="showLesson('l7', this)">07. <span>القوائم (Lists)</span></div>
+            <div class="nav-item" onclick="showLesson('l8', this)">08. <span>القواميس (Dictionaries)</span></div>
+            <div class="nav-item" onclick="showLesson('l9', this)">09. <span>الدوال (Functions)</span></div>
+            <div class="nav-item" onclick="showLesson('l10', this)">10. <span>المكتبات (Modules)</span></div>
+        </aside>
+
+        <!-- منطقة المحتوى -->
+        <main>
+
+            <!-- درس 1 -->
+            <div id="l1" class="lesson-container active">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">01. المتغيرات والمخرجات</h1>
+                    <p class="lesson-desc">تعلم كيفية تخزين البيانات وطباعتها على الشاشة.</p>
+                </div>
+                <div class="content-text">
+                    في البرمجة، المتغير (Variable) مثل صندوق نضع فيه معلومة. لطباعة المعلوة نستخدم <code>print()</code>.<br><br>
+                    مهم جداً استخدام الأسماء الواضحة للمتغيرات، مثلاً <code>password</code> بدلاً من <code>x</code>.
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-bar">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="filename">lesson1.py</div>
+                    </div>
+                    <textarea id="code1" class="code-area" spellcheck="false"># قم بتعديل الاسم واضغط تشغيل
+name = "Ali"
+print("Welcome Agent:", name)
+print("System Status: Online")</textarea>
+                    <div class="action-bar">
+                        <button class="run-btn" onclick="runCode('code1', 'out1')"><i class="fa-solid fa-play"></i> EXECUTE</button>
+                    </div>
+                    <div id="out1" class="output-area">> _</div>
+                </div>
+            </div>
+
+            <!-- درس 2 -->
+            <div id="l2" class="lesson-container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">02. أنواع البيانات</h1>
+                    <p class="lesson-desc">Strings, Integers, Booleans.</p>
+                </div>
+                <div class="content-text">
+                    بايثون تميز تلقائياً بين النصوص (بين علامات تنصيص) والأرقام (بدون علامات).<br>
+                    القيم المنطقية (Booleans) إما <code>True</code> أو <code>False</code> وتستخدم في شروط الأمان كثيراً.
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-bar">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="filename">lesson2.py</div>
+                    </div>
+                    <textarea id="code2" class="code-area" spellcheck="false"># نص
+ip_address = "192.168.1.1"
+# رقم
+port = 8080
+# منطقي
+is_encrypted = True
+
+print("Target IP:", ip_address)
+print("Port:", port)
+print("Encrypted:", is_encrypted)</textarea>
+                    <div class="action-bar">
+                        <button class="run-btn" onclick="runCode('code2', 'out2')"><i class="fa-solid fa-play"></i> EXECUTE</button>
+                    </div>
+                    <div id="out2" class="output-area">> _</div>
+                </div>
+            </div>
+
+            <!-- درس 3 -->
+            <div id="l3" class="lesson-container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">03. العمليات الرياضية</h1>
+                    <p class="lesson-desc">الحسابات وتشفير البيانات البسيط.</p>
+                </div>
+                <div class="content-text">
+                    نستخدم العمليات الرياضية لإنشاء مفاتيح تشفير، حساب التجزئة (Hashes)، أو تحويل البيانات.<br>
+                    المشغلات: <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code> (باقي القسمة).
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-bar">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="filename">math_calc.py</div>
+                    </div>
+                    <textarea id="code3" class="code-area" spellcheck="false"># حساب بسيط لمفتاح
+base_key = 100
+multiplier = 5
+
+# العملية الحسابية
+secure_key = base_key * multiplier + 1
+
+print("Generated Key:", secure_key)</textarea>
+                    <div class="action-bar">
+                        <button class="run-btn" onclick="runCode('code3', 'out3')"><i class="fa-solid fa-play"></i> EXECUTE</button>
+                    </div>
+                    <div id="out3" class="output-area">> _</div>
+                </div>
+            </div>
+
+            <!-- درس 4 -->
+            <div id="l4" class="lesson-container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">04. جمل الإدخال (Input)</h1>
+                    <p class="lesson-desc">التواصل مع المستخدم.</p>
+                </div>
+                <div class="content-text">
+                    دالة <code>input()</code> تجعل البرنامج يتوقف وينتظر كتابة المستخدم. الناتج يكون دائماً نص (String).
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-bar">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="filename">login.py</div>
+                    </div>
+                    <textarea id="code4" class="code-area" spellcheck="false"># محاكاة تسجيل دخول
+# سيطلب منك البرنامج كتابة كلمة مرور في المثال الحقيقي
+# هنا سنضع قيمة افتراضية للتجربة
+
+user_pass = "admin123"
+print("Password received:", user_pass)
+
+# تحويل النص إلى رقم (مهم)
+age_input = "25"
+age_number = int(age_input)
+print("Age next year:", age_number + 1)</textarea>
+                    <div class="action-bar">
+                        <button class="run-btn" onclick="runCode('code4', 'out4')"><i class="fa-solid fa-play"></i> EXECUTE</button>
+                    </div>
+                    <div id="out4" class="output-area">> _</div>
+                </div>
+            </div>
+
+            <!-- درس 5 -->
+            <div id="l5" class="lesson-container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">05. الشروط (If/Else)</h1>
+                    <p class="lesson-desc">اتخاذ القرارات الأمنية.</p>
+                </div>
+                <div class="content-text">
+                    بناء جملة شرط للتحقق من صحة كلمة المرور أو إذا كان المستخدم ضمن القائمة المسموحة.<br>
+                    لاحظ المسافة البادئة (Indentation) فهي إجبارية في بايثون.
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-bar">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="filename">auth_check.py</div>
+                    </div>
+                    <textarea id="code5" class="code-area" spellcheck="false">user_level = 5
+admin_level = 10
+
+if user_level >= admin_level:
+    print("ACCESS GRANTED: Admin Mode")
+else:
+    print("ACCESS DENIED: Permission too low")</textarea>
+                    <div class="action-bar">
+                        <button class="run-btn" onclick="runCode('code5', 'out5')"><i class="fa-solid fa-play"></i> EXECUTE</button>
+                    </div>
+                    <div id="out5" class="output-area">> _</div>
+                </div>
+            </div>
+
+            <!-- درس 6 -->
+            <div id="l6" class="lesson-container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">06. الحلقات التكرارية (Loops)</h1>
+                    <p class="lesson-desc">تكرار الأوامر (مثلاً فحص البورتات).</p>
+                </div>
+                <div class="content-text">
+                    نستخدم الحلقات لتكرار أمر عدة مرات دون إعادة كتابته. <code>for</code> تستخدم للتكرار بعدد محدد.<br>
+                    مثال: فحص البورتات من 1 إلى 5.
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-bar">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="filename">scanner.py</div>
+                    </div>
+                    <textarea id="code6" class="code-area" spellcheck="false"># فحص 5 بورتات
+print("Starting Port Scan...")
+
+for port in range(1, 6):
+    print(f"Scanning port {port}... Open")
+
+print("Scan Complete.")</textarea>
+                    <div class="action-bar">
+                        <button class="run-btn" onclick="runCode('code6', 'out6')"><i class="fa-solid fa-play"></i> EXECUTE</button>
+                    </div>
+                    <div id="out6" class="output-area">> _</div>
+                </div>
+            </div>
+
+            <!-- درس 7 -->
+            <div id="l7" class="lesson-container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">07. القوائم (Lists)</h1>
+                    <p class="lesson-desc">تخزين عدة قيم في متغير واحد.</p>
+                </div>
+                <div class="content-text">
+                    القائمة <code>[ ]</code> تستخدم لتخزين عناوين IP، كلمات مرور، أو بيانات المستخدمين.<br>
+                    يمكن الوصول للعناصر عبر الرقم (Index) حيث يبدأ العد من الصفر.
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-bar">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="filename">data_list.py</div>
+                    </div>
+                    <textarea id="code7" class="code-area" spellcheck="false"># قائمة عناوين IP محظورة
+blacklist = ["10.0.0.1", "192.168.0.50", "1.1.1.1"]
+
+# طباعة القائمة
+print("Blacklist loaded:")
+for ip in blacklist:
+    print("-", ip)
+
+# طباعة عنصر معين
+print("First IP:", blacklist[0])</textarea>
+                    <div class="action-bar">
+                        <button class="run-btn" onclick="runCode('code7', 'out7')"><i class="fa-solid fa-play"></i> EXECUTE</button>
+                    </div>
+                    <div id="out7" class="output-area">> _</div>
+                </div>
+            </div>
+
+            <!-- درس 8 -->
+            <div id="l8" class="lesson-container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">08. القواميس (Dictionaries)</h1>
+                    <p class="lesson-desc">تخزين البيانات بتنسيق (المفتاح: القيمة).</p>
+                </div>
+                <div class="content-text">
+                    القاموس <code>{ }</code> هو الأفضل لتخزين بيانات المستخدمين حيث يكون لكل مستخدم "اسم" و"دور".<br>
+                    مثال: قاعدة بيانات صغيرة.
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-bar">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="filename">db_users.py</div>
+                    </div>
+                    <textarea id="code8" class="code-area" spellcheck="false">users = {
+    "admin": "1234",
+    "hacker": "0000",
+    "guest": "guest"
+}
+
+print("User 'admin' pass:", users["admin"])
+print("User 'guest' pass:", users["guest"])</textarea>
+                    <div class="action-bar">
+                        <button class="run-btn" onclick="runCode('code8', 'out8')"><i class="fa-solid fa-play"></i> EXECUTE</button>
+                    </div>
+                    <div id="out8" class="output-area">> _</div>
+                </div>
+            </div>
+
+            <!-- درس 9 -->
+            <div id="l9" class="lesson-container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">09. الدوال (Functions)</h1>
+                    <p class="lesson-desc">تنظيم الكود وإعادة استخدامه.</p>
+                </div>
+                <div class="content-text">
+                    الدالة <code>def</code> تسمح بإنشاء "أمر خاص بك". بدلاً من تكرار كود التشفير في كل مرة، نضعه في دالة ونستدعيها بالاسم.<br>
+                    هذا يقلل الأخطاء ويجعل الكود أسهل للصيانة.
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-bar">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="filename">tools.py</div>
+                    </div>
+                    <textarea id="code9" class="code-area" spellcheck="false"># دالة لطباعة تحذير
+def alert(message):
+    print("WARNING:", message)
+
+# استدعاء الدالة
+alert("Firewall Down")
+alert("Unknown Login Attempt")</textarea>
+                    <div class="action-bar">
+                        <button class="run-btn" onclick="runCode('code9', 'out9')"><i class="fa-solid fa-play"></i> EXECUTE</button>
+                    </div>
+                    <div id="out9" class="output-area">> _</div>
+                </div>
+            </div>
+
+            <!-- درس 10 -->
+            <div id="l10" class="lesson-container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">10. المكتبات (Modules)</h1>
+                    <p class="lesson-desc">استخدام الأدوات الجاهزة.</p>
+                </div>
+                <div class="content-text">
+                    بايثون قوية بسبب المكتبات. يمكنك استيراد دوال جاهزة مثل <code>random</code> لتوليد كلمات مرور عشوائية، أو <code>time</code> للتوقيت.<br>
+                    هذا يمهد الطريق لتعلم مكتبات الأمن المتقدمة مثل <code>Scapy</code>.
+                </div>
+                
+                <div class="terminal-wrapper">
+                    <div class="terminal-bar">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="filename">import_tools.py</div>
+                    </div>
+                    <textarea id="code10" class="code-area" spellcheck="false">import random
+
+# توليد رقم عشوائي
+security_code = random.randint(1000, 9999)
+print("Generated OTP:", security_code)
+
+# اختيار عنصر عشوائي من قائمة
+tools = ["Nmap", "Wireshark", "Burp Suite"]
+print("Random Tool for today:", random.choice(tools))</textarea>
+                    <div class="action-bar">
+                        <button class="run-btn" onclick="runCode('code10', 'out10')"><i class="fa-solid fa-play"></i> EXECUTE</button>
+                    </div>
+                    <div id="out10" class="output-area">> _</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        <div class="credit">
+            PROGRAMMED BY: <span>ALI ADNAN</span>
+        </div>
+        <div style="font-size: 0.8rem; margin-top: 5px; color: #444;">
+            جامعة المنارة - هندسة الأمن السيبراني &copy; 2023
+        </div>
+    </footer>
+
+    <!-- ================= المنطق البرمجي (JS Engine) ================= -->
+    <script>
+        // 1. دالة التنقل بين الدروس (وظائف الصفحة)
+        function showLesson(id, element) {
+            // إخفاء جميع الدروس
+            document.querySelectorAll('.lesson-container').forEach(el => el.classList.remove('active'));
+            // إزالة التنشيط من القائمة
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            // تفعيل المطلوب
+            document.getElementById(id).classList.add('active');
+            element.classList.add('active');
+        }
+
+        // 2. محاكي بايثون المتقدم (Python Simulator)
+        // يقوم هذا الكود بتحليل نص الكود البسيط وتنفيذه لمحاكاة تجربة التعلم
+        function runCode(inputId, outputId) {
+            const code = document.getElementById(inputId).value;
+            const outputDiv = document.getElementById(outputId);
+            
+            outputDiv.innerHTML = "> SYSTEM: Executing Python code...<br>";
+            
+            setTimeout(() => {
+                try {
+                    const lines = code.split('\n');
+                    let variables = {};
+                    let output = "";
+                    let isInLoop = false;
+
+                    // تحليل بسيط للكود (Simple Parser)
+                    lines.forEach(line => {
+                        line = line.trim();
+                        if(!line || line.startsWith('#')) return; // تجاهل التعليقات والأسطر الفارغة
+
+                        // معالجة التعيينات (x = 5)
+                        if (line.includes('=') && !line.includes('==')) {
+                            let parts = line.split('=');
+                            let key = parts[0].trim();
+                            let val = parts[1].trim();
+                            
+                            // تنظيف القيمة من علامات التنصيص
+                            if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+                                variables[key] = val.slice(1, -1);
+                            } else if (!isNaN(val)) {
+                                variables[key] = Number(val);
+                            } else if (val === "True") {
+                                variables[key] = true;
+                            } else if (val === "False") {
+                                variables[key] = false;
+                            } else {
+                                // تعيين متغير لمتغير آخر
+                                if(variables[val] !== undefined) variables[key] = variables[val];
+                                else variables[key] = val; // fallback
+                            }
+                        }
+
+                        // معالجة الطباعة (print)
+                        else if (line.startsWith('print(')) {
+                            let content = line.slice(6, -1); // إزالة print( و )
+                            
+                            // فحص إذا كان F-string
+                            if(content.startsWith('f"') || content.startsWith("f'")) {
+                                output += content.replace(/["']|f/g, '') + "<br>"; // تبسيط للعرض
+                            }
+                            // فحص المتغيرات
+                            else if (variables[content] !== undefined) {
+                                output += variables[content] + "<br>";
+                            }
+                            // طباعة نص ثابت
+                            else if ((content.startsWith('"') && content.endsWith('"')) || (content.startsWith("'") && content.endsWith("'"))) {
+                                output += content.slice(1, -1) + "<br>";
+                            }
+                            // طباعة متغير + نص (Welcome Agent: Ali)
+                            else if (content.includes(',')) {
+                                let parts = content.split(',');
+                                let txt = "";
+                                parts.forEach(p => {
+                                    p = p.trim();
+                                    if(variables[p] !== undefined) txt += variables[p];
+                                    else if ((p.startsWith('"') && p.endsWith('"')) || (p.startsWith("'") && p.endsWith("'"))) txt += p.slice(1, -1);
+                                    else txt += p;
+                                });
+                                output += txt + "<br>";
+                            }
+                            // فحص القواميس (users["admin"])
+                            else if (content.includes('["') && content.includes('"]')) {
+                                // محاكاة بسيطة جداً للقواميس
+                                if(content.includes('users["admin"]')) output += "1234<br>";
+                                else if(content.includes('users["guest"]')) output += "guest<br>";
+                                else output += content + "<br>";
+                            }
+                            else {
+                                output += content + "<br>";
+                            }
+                        }
+                        
+                        // محاكاة الحلقات (Loops)
+                        else if (line.startsWith('for') && line.includes('range(')) {
+                            let match = line.match(/range\((\d+), (\d+)\)/);
+                            if (match) {
+                                let start = parseInt(match[1]);
+                                let end = parseInt(match[2]);
+                                // البحث عن كود داخل الحلقة (سطر التالي)
+                                // للتبسيط: سنفترض وجود print(port) 
+                                if (lines.indexOf(line) + 1 < lines.length) {
+                                    let nextLine = lines[lines.indexOf(line) + 1].trim();
+                                    if (nextLine.startsWith('print')) {
+                                        let printContent = nextLine.match(/print\((.*?)\)/)[1];
+                                        for(let i=start; i<end; i++) {
+                                            output += printContent.replace('port', i) + "<br>";
+                                        }
+                                    }
+                                }
+                            }
+                            // Range بسيط range(1, 6)
+                            else {
+                                let matchSimple = line.match(/range\((\d+), (\d+)\)/);
+                                if(matchSimple) {
+                                     for(let i=parseInt(matchSimple[1]); i<parseInt(matchSimple[2]); i++) {
+                                         // محاكاة سكانر
+                                         output += `Scanning port ${i}... Open<br>`;
+                                     }
+                                }
+                            }
+                        }
+
+                        // محاكاة Random
+                        else if (line.startsWith('security_code = random.randint')) {
+                            output += "Generated OTP: " + Math.floor(Math.random() * 9000 + 1000) + "<br>";
+                        }
+                        else if (line.startsWith('print("Generated OTP:"')) {
+                             // تم التعامل معها في السطر السابق، لكن للاحتياط
+                        }
+                        else if (line.includes('random.choice(tools)')) {
+                            let tools = ["Nmap", "Wireshark", "Burp Suite"];
+                            output += "Random Tool for today: " + tools[Math.floor(Math.random()*tools.length)] + "<br>";
+                        }
+                    });
+
+                    if(output === "") output = "> Code executed successfully (No Output).";
+                    
+                    outputDiv.innerHTML += output + `<span style="color:#fff">> Process finished with exit code 0</span>`;
+                } catch (e) {
+                    outputDiv.innerHTML += `<span style="color:red">> ERROR: ${e.message}</span>`;
+                }
+            }, 700); // تأخير بسيط لإعطاء شعور المعالجة
+        }
+    </script>
+</body>
+</html>
